@@ -11,7 +11,7 @@ public sealed class StartMoneyPlugin : BasePlugin
 {
     public const string Guid = "com.local.survivallog.startmoney";
     public const string Name = "StartMoney";
-    public const string Version = "0.1.0";
+    public const string Version = "1.0.0";
     internal static new ManualLogSource Log;
     internal static ConfigEntry<bool> Enabled;
     internal static ConfigEntry<int> Amount;
