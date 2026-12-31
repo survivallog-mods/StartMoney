@@ -1,0 +1,25 @@
+{
+  "contractSpec": 1,
+  "verifiedGamekb": "2026-12-30_27783103",
+  "hooks": [
+    {
+      "type": "GameCore.HotUpdate.Battle.Logic.DifficultyTools",
+      "member": "ScaleInitMoney",
+      "kind": "harmony",
+      "sig": "(int)",
+      "ret": "int",
+      "static": true,
+      "why": "按配置 Amount 重算主角开局资金并保留难度倍率"
+    },
+    {
+      "type": "GameCore.HotUpdate.Battle.Logic.BaseAgent",
+      "member": "Initialize",
+      "kind": "harmony",
+      "sig": "(Config_Player,int,string,bool,Vector3,string)",
+      "why": "通过 TryCast<LeadingRole> 隔离 NPC 初始化作用域，仅改主角资金"
+    }
+  ],
+  "chains": [
+    "BaseAgent.Initialize(LeadingRole 作用域门控) -> DifficultyTools.ScaleInitMoney(Amount 重算)"
+  ]
+}
